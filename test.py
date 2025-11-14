@@ -1,4 +1,4 @@
-import io
+import io 
 import time
 import math
 import chess
@@ -33,8 +33,22 @@ def numeric_score(score):
     return score.score()
 
 def calc_CPL(last_eval, current_eval):
-    current_score = current_eval["score"].white()
     last_score = last_eval["score"].white()
+    current_score = current_eval["score"].white()
+
+    if last_score.is_mate() and current_score.is_mate():
+        mate_last = abs(last_score.mate())
+        mate_current = abs(current_score.mate())
+
+        if mate_current < mate_last:
+            return 0
+
+        diff = mate_current - mate_last
+        return diff * 1000
+
+    if last_score.is_mate() != current_score.is_mate():
+        return 50000
+
     return abs(numeric_score(current_score) - numeric_score(last_score))
 
 def calc_accuracy(centipawn_loss, last_eval, current_eval):
@@ -59,9 +73,6 @@ def calc_accuracy(centipawn_loss, last_eval, current_eval):
 
     accuracy = 103.1668 * math.exp(-0.01 * centipawn_loss) - 3.1669
     return max(0, min(100, accuracy))
-
-
-
 
 def mate_to_cp(score):
     mating, moves = None, None
@@ -142,12 +153,10 @@ def calc_mate_accuracy(prev_best_info, post_info,is_white_move):
 
     return move_type, accuracy
 
-
-
 def classify_move(cpl, played_best, best_gap):
     if played_best and best_gap > 300:
         return "Brilliancy"
-    if cpl < 20 or played_best:
+    if played_best:
         return "Best"
     elif cpl < 50:
         return "Great"
@@ -168,7 +177,6 @@ engine = chess.engine.SimpleEngine.popen_uci("/usr/games/stockfish")
 with open ("./game.pgn", "r") as f:
     game = chess.pgn.read_game(f)
 
-# pgn = io.StringIO("./game.pgn")
 rating = (int(game.headers['WhiteElo']) + int(game.headers['BlackElo']))//2
 board = game.board()
 
@@ -185,8 +193,6 @@ start_time = time.time()
 
 state = "Opening"
 prev_infos = engine.analyse(board, chess.engine.Limit(depth=15), multipv=2) 
-
-# print(prev_infos)
 
 
 in_book = True
@@ -206,10 +212,10 @@ move_count = {
     "Inaccuracy": 0,
     "Mistake": 0,
     "Blunder": 0,
-    "Missed win": 0
 }
 
 for move in game.mainline_moves():
+    forced_move = False
     move_san = board.san(move)
     is_white_move = board.turn
 
@@ -219,6 +225,7 @@ for move in game.mainline_moves():
     if len(prev_infos) > 1:
         prev_second_score = prev_infos[1]["score"].white() 
     else:
+        forced_move = True
         prev_second_score = prev_best_score 
 
     prev_best_pv = prev_best_info.get("pv", [])
@@ -261,6 +268,9 @@ for move in game.mainline_moves():
         if post_score.is_mate() or prev_best_score.is_mate():
             move_class , accuracy =calc_mate_accuracy(prev_best_info,post_info,is_white_move)
             
+            # add CPL for mate (Option B)
+            centi_pawn_loss = calc_CPL(prev_best_info, post_info)
+
         else:
             centi_pawn_loss = calc_CPL(prev_best_info, post_info)
             accuracy = calc_accuracy(centi_pawn_loss, prev_best_info, post_info)
@@ -268,14 +278,14 @@ for move in game.mainline_moves():
 
         eval_str = str(post_score)
 
-    if not in_book:
+    if not in_book and not forced_move:
         if is_white_move:
             white_acc_sum += accuracy
             white_moves += 1
         else:
             black_acc_sum += accuracy
             black_moves += 1
-    # Track moves after leaving book (up to 5 moves per player)
+
     if not in_book:
         if is_white_move and len(white_postbook_moves) < 5:
             white_postbook_moves.append(accuracy)
