@@ -60,12 +60,7 @@ def calc_accuracy(centipawn_loss, last_eval, current_eval):
     accuracy = 103.1668 * math.exp(-0.01 * centipawn_loss) - 3.1669
     return max(0, min(100, accuracy))
 
-def fetch_data(url):
-    header = {
-        "User-Agent" : "chessapp"
-    }
-    res = requests.get(url, headers=header)
-    return res.json()
+
 
 
 def mate_to_cp(score):
@@ -108,7 +103,6 @@ def calc_mate_accuracy(prev_best_info, post_info,is_white_move):
         prev_score.is_mate() and 
         mating_prev == mating and 
         is_white_move == mating):
-        print(no_moves, no_moves_prev)
         if no_moves < no_moves_prev: 
             return "Best", 100.0 
         else: 
@@ -166,23 +160,15 @@ def classify_move(cpl, played_best, best_gap):
     else:
         return "Blunder"
 
-user = "jughead_iv"
-url = f"https://api.chess.com/pub/player/{user}/games/archives"
-res = fetch_data(url)
-# for link in res['archives']:
-#     print(link)
-# print(res['archives'])
-url = res['archives'][-1]
-game_data = fetch_data(url)
-game_data = game_data['games'][0]['pgn']
-# print(game_data)
+
 
 
 engine = chess.engine.SimpleEngine.popen_uci("/usr/games/stockfish")
 
+with open ("./game.pgn", "r") as f:
+    game = chess.pgn.read_game(f)
 
-pgn = io.StringIO(game_data)
-game = chess.pgn.read_game(pgn)
+# pgn = io.StringIO("./game.pgn")
 rating = (int(game.headers['WhiteElo']) + int(game.headers['BlackElo']))//2
 board = game.board()
 
@@ -208,6 +194,20 @@ white_acc_sum = 0
 black_acc_sum = 0
 white_moves = 0
 black_moves = 0
+left_book_by = None
+white_postbook_moves = []
+black_postbook_moves = []
+move_count = {
+    "Brilliancy": 0,
+    "Book move": 0,
+    "Best": 0,
+    "Great": 0,
+    "Good": 0,
+    "Inaccuracy": 0,
+    "Mistake": 0,
+    "Blunder": 0,
+    "Missed win": 0
+}
 
 for move in game.mainline_moves():
     move_san = board.san(move)
@@ -243,6 +243,7 @@ for move in game.mainline_moves():
 
     if in_book and not new_in_book:
         in_book = False
+        left_book_by = "white" if is_white_move else "black"
 
     phase = game_phase(board, rating, state)
     state = phase
@@ -274,7 +275,14 @@ for move in game.mainline_moves():
         else:
             black_acc_sum += accuracy
             black_moves += 1
+    # Track moves after leaving book (up to 5 moves per player)
+    if not in_book:
+        if is_white_move and len(white_postbook_moves) < 5:
+            white_postbook_moves.append(accuracy)
+        elif not is_white_move and len(black_postbook_moves) < 5:
+            black_postbook_moves.append( accuracy)
 
+    move_count[move_class] += 1
     print(f"Move: {move_san:<7} | Eval: {eval_str:<10} | CPL: {centi_pawn_loss:<7.0f} | "
           f"Acc: {accuracy:<5.1f}% | {'Book move' if in_book else 'Out of book'} | {phase} | {move_class}")
     
@@ -290,6 +298,24 @@ print(f"\nOverall Accuracy:")
 print(f"White: {white_avg:.2f}%  ({white_moves} moves)")
 print(f"Black: {black_avg:.2f}%  ({black_moves} moves)")
 print(f"Total time taken: {end_time - start_time:.2f} seconds")
+
+def summarize_postbook(player_moves, player_color):
+    if not player_moves:
+        print(f"{player_color}: No post-book moves tracked.")
+        return
+    avg_acc = sum(player_moves) / len(player_moves)
+    print(f"{player_color} Accuracy: {avg_acc:.2f}%")
+
+for move_type, count in move_count.items():
+    print(f"{move_type}: {count}")
+if left_book_by:
+    print(f"Book left : {left_book_by}")
+    print("Accuracy just after book:")
+    summarize_postbook(white_postbook_moves, "White")
+    summarize_postbook(black_postbook_moves, "Black")
+else:
+    print("\nNo book moves detected.")
+
 
 reader.close()
 engine.quit()
