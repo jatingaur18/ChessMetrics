@@ -3,5 +3,5 @@ openings/baron30.bin
 openings/eco.bin:Zone.Identifier
 venv
 .env
-*.txt
+# *.txt
 __pycache__

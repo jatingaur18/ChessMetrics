@@ -7,13 +7,16 @@ import ChessMoveTypeStats from './components/MoveType.jsx'
 import BookStatsAndBlunderPosition from './components/BookMove.jsx'
 import RecentGamesComponent from './components/RecentGame.jsx'
 import ChessOpeningStats from './components/Opening.jsx'
+
+const API = import.meta.env.VITE_API_URL
+;
 function App() {
   const [data, setData] = useState({})
   const [ratingdata, setRatingData] = useState({})
   const [gamedata, setGameData] = useState({})
 
   useEffect(() => {
-    fetch('http://localhost:5000/user?name=jughead_iv')
+    fetch(`${API}user?name=jughead_iv`)
       .then(response => response.json())
       .then(json => {
         setData(json);
@@ -22,7 +25,7 @@ function App() {
 
     }, []);
   useEffect(()=>{
-    fetch('http://localhost:5000/ratings?name=jughead_iv')
+    fetch(`${API}ratings?name=jughead_iv`)
       .then(response => response.json())
       .then(json => {
         setRatingData(json);
@@ -31,7 +34,7 @@ function App() {
     },[]);
     
   useEffect(()=>{
-    fetch('http://localhost:5000/games?name=jughead_iv')
+    fetch(`${API}games?name=jughead_iv`)
       .then(response => response.json())
       .then(json => {
         console.log(json);
