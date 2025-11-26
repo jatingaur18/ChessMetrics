@@ -1,56 +1,91 @@
 import os
 import json
+import time
 import requests
+import chess.engine
+from bson import ObjectId
 from dotenv import load_dotenv
 from pymongo import MongoClient
+from analysis import analyze_game
 from collections import defaultdict
 
 load_dotenv()
 connection_string = os.getenv("mongo_url")
 
+# engine = chess.engine.SimpleEngine.popen_uci("/usr/games/stockfish")
+
 try:
     client = MongoClient(connection_string)
     client.admin.command('ping')
-    print("Connected to MongoDB successfully!")
+    print("Connected to MongoDB")
 except Exception as e:
-    print("Could not connect to MongoDB: ", e)
-
+    exit()
 
 db = client.chess
-collection = db.users
-games_collection = db.games
+users = db.users
+
+query = {
+    "username": "jughead_iv"
+}
 
 
-games_by_month = defaultdict(list)
+games_cursor = users.find_one(query)
+# games = list(games_cursor)
+# print(games[0])
+# doc = games[0]
 
-def fetch_data(url):
-    header = {
-        "User-Agent" : "chessapp"
-    }
-    res = requests.get(url, headers=header)
-    return res.json()
-
-def parse_url(url):
-    year_month = url[-7:]
-    res = fetch_data(url)
-    res = res["games"] #list of games in that month
-    for game in res:
-        id = games_collection.insert_one(game)
-        games_by_month[year_month].append(id.inserted_id)
+# def convert_objectid(o):
+#     if isinstance(o, ObjectId):
+#         return str(o)
+#     raise TypeError(f"Type {type(o)} not serializable")
 
 
+# print(games_cursor[list(games_cursor["games_by_month"].keys())[-1]])
+# print(json.dumps(games_cursor["games_by_month"][list(games_cursor["games_by_month"].keys())[-1]], default=convert_objectid, indent=2))
+
+# with open("rapid.json", "r") as f:
+#     data = json.load(f)
+# print(data)
+
+# users.update_one(
+#     {"username": "jughead_iv"},
+#     {"$set": {"rapid_analysis": data}}
+# )
 
 
+# print(json.dumps(result, indent=2))
+# if len(games) == 0:
+#     engine.quit()
+#     exit()
 
-user = "jughead_iv"
-url = f"https://api.chess.com/pub/player/{user}/games/archives"
+# for i, game in enumerate(games, 1):
+#     game_id = game.get("_id")
+#     uuid = game.get("uuid", "unknown")
 
-res = fetch_data(url)
-res = res["archives"]
-for archive_url in res:
-    parse_url(archive_url)
+#     pgn = game.get("pgn")
 
-# jsn = json.dumps(games_by_month, indent=4)
-# print(jsn)
+#     if not pgn:
+#         games_collection.update_one(
+#             {"_id": game_id},
+#             {"$set": {"analysed": True, "analysis": {"error": "missing_pgn"}}}
+#         )
+#         continue
 
-collection.update_one({"username": user}, {"$set": {"games_by_month": games_by_month}}, upsert=True)
+#     try:
+#         analysis_data = analyze_game(engine, pgn)
+
+#         games_collection.update_one(
+#             {"_id": game_id},
+#             {"$set": {"analysis": analysis_data, "analysed": True}}
+#         )
+
+#         print(f"Game {uuid} analysed and saved.")
+
+#     except Exception as e:
+#         games_collection.update_one(
+#             {"_id": game_id},
+#             {"$set": {"analysed": True, "analysis": {"error": str(e)}}}
+#         )
+
+# engine.quit()
+# print("Engine closed")

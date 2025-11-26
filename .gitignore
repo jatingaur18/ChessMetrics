@@ -4,3 +4,4 @@ openings/eco.bin:Zone.Identifier
 venv
 .env
 *.txt
+__pycache__
