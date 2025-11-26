@@ -1,40 +1,37 @@
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, PieChart,ReferenceLine , Pie, Legend } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell, PieChart, ReferenceLine, Pie, Legend } from 'recharts';
 
 export default function ChessDetailedStats({ statsData }) {
 
-  // Prepare win data for semi-circle chart
   const winData = Object.entries(statsData.win_by_type).map(([type, count]) => ({
     name: type.charAt(0).toUpperCase() + type.slice(1),
     value: count,
     fill: type === 'resignation' ? '#166534' : type === 'checkmate' ? '#15803d' : '#16a34a'
   }));
 
-  // Prepare loss data for semi-circle chart
   const lossData = Object.entries(statsData.loss_by_type).map(([type, count]) => ({
     name: type.charAt(0).toUpperCase() + type.slice(1),
     value: count,
     fill: type === 'checkmate' ? '#7F1D1D' : type === 'resignation' ? '#991b1b' : '#b91c1c'
   }));
 
-  // Prepare opponent bracket data with 200-point ranges
   const createBrackets = () => {
     const allGames = {};
-    
+
     Object.entries(statsData.opponent_bracket_stats).forEach(([bracket, stats]) => {
       const min = parseInt(bracket.split('-')[0]);
       const newBracketMin = Math.floor(min / 200) * 200;
       const newBracket = `${newBracketMin}-${newBracketMin + 199}`;
-      
+
       if (!allGames[newBracket]) {
         allGames[newBracket] = { win: 0, loss: 0, draw: 0, count: 0 };
       }
-      
+
       allGames[newBracket].win += stats.win || 0;
       allGames[newBracket].loss += stats.loss || 0;
       allGames[newBracket].draw += stats.draw || 0;
       allGames[newBracket].count += stats.count || 0;
     });
-    
+
     return allGames;
   };
 
@@ -71,122 +68,113 @@ export default function ChessDetailedStats({ statsData }) {
 
   return (
     <div className="bg-black border border-gray-700 w-full p-4">
-      <div className="grid grid-cols-2 gap-6">
-        {/* Left: Semi-circle charts for Game Outcome Types */}
-<div>
-  <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-4">
-    Game Outcomes (Wins + Losses)
-  </h3>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div>
+          <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-4">
+            Game Outcomes (Wins + Losses)
+          </h3>
 
-  <div className="h-64">
-    <ResponsiveContainer width="100%" height="100%">
-      <PieChart>
+          <div className="h-64">
+            <ResponsiveContainer width="100%" height="100%">
+              <PieChart>
 
-        {/* === Transparent YAxis to enable ReferenceLine === */}
-        <YAxis type="number" domain={[0, 1]} hide />
+                <YAxis type="number" domain={[0, 1]} hide />
 
-        {/* === WINS: TOP HALF === */}
-        <Pie
-          data={winData}
-          cx="50%"
-          cy="50%"
-          startAngle={180}
-          endAngle={0}
-          innerRadius={55}
-          outerRadius={85}
-          paddingAngle={1}
-          dataKey="value"
-        >
-          {winData.map((entry, i) => (
-            <Cell key={i} fill={entry.fill} />
-          ))}
-        </Pie>
+                <Pie
+                  data={winData}
+                  cx="50%"
+                  cy="50%"
+                  startAngle={180}
+                  endAngle={0}
+                  innerRadius={55}
+                  outerRadius={85}
+                  paddingAngle={1}
+                  dataKey="value"
+                >
+                  {winData.map((entry, i) => (
+                    <Cell key={i} fill={entry.fill} />
+                  ))}
+                </Pie>
 
-        {/* === LOSSES: BOTTOM HALF (ROTATED 180°) === */}
-        <Pie
-          data={lossData}
-          cx="50%"
-          cy="50%"
-          startAngle={0}
-          endAngle={-180}
-          innerRadius={55}
-          outerRadius={85}
-          paddingAngle={1}
-          dataKey="value"
-        >
-          {lossData.map((entry, i) => (
-            <Cell key={i} fill={entry.fill} />
-          ))}
-        </Pie>
+                <Pie
+                  data={lossData}
+                  cx="50%"
+                  cy="50%"
+                  startAngle={0}
+                  endAngle={-180}
+                  innerRadius={55}
+                  outerRadius={85}
+                  paddingAngle={1}
+                  dataKey="value"
+                >
+                  {lossData.map((entry, i) => (
+                    <Cell key={i} fill={entry.fill} />
+                  ))}
+                </Pie>
 
-        {/* === PERFECT CENTER PARTITION LINE === */}
-        <ReferenceLine
-          y={0.5}
-          stroke="#6B7280"
-          strokeWidth={1}
-        />
+                <ReferenceLine
+                  y={0.5}
+                  stroke="#6B7280"
+                  strokeWidth={1}
+                />
 
-        {/* Tooltip */}
-        <Tooltip
-          contentStyle={{
-            backgroundColor: "#111827",
-            border: "1px solid #374151",
-            borderRadius: "4px",
-          }}
-          itemStyle={{ color: "#D1D5DB", fontSize: "12px" }}
-        />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "#111827",
+                    border: "1px solid #374151",
+                    borderRadius: "4px",
+                  }}
+                  itemStyle={{ color: "#D1D5DB", fontSize: "12px" }}
+                />
 
-      </PieChart>
-    </ResponsiveContainer>
-  </div>
+              </PieChart>
+            </ResponsiveContainer>
+          </div>
 
-  {/* === SEPARATE LEGENDS === */}
-  <div className="mt-2 flex justify-around text-xs">
+          <div className="mt-2 flex justify-around text-xs">
 
-    {/* WIN LEGEND */}
-    <div className="flex gap-4 text-green-400">
-      {winData.map((item) => (
-        <div key={item.name} className="flex items-center gap-1">
-          <span
-            className="inline-block w-2 h-2 rounded-full"
-            style={{ background: item.fill }}
-          />
-          {item.name}
+            <div className="flex gap-4 text-green-400">
+              {winData.map((item) => (
+                <div key={item.name} className="flex items-center gap-1">
+                  <span
+                    className="inline-block w-2 h-2 rounded-full"
+                    style={{ background: item.fill }}
+                  />
+                  {item.name}
+                </div>
+              ))}
+            </div>
+
+            {/* LOSS LEGEND */}
+            <div className="flex gap-4 text-red-400">
+              {lossData.map((item) => (
+                <div key={item.name} className="flex items-center gap-1">
+                  <span
+                    className="inline-block w-2 h-2 rounded-full"
+                    style={{ background: item.fill }}
+                  />
+                  {item.name}
+                </div>
+              ))}
+            </div>
+
+          </div>
         </div>
-      ))}
-    </div>
-
-    {/* LOSS LEGEND */}
-    <div className="flex gap-4 text-red-400">
-      {lossData.map((item) => (
-        <div key={item.name} className="flex items-center gap-1">
-          <span
-            className="inline-block w-2 h-2 rounded-full"
-            style={{ background: item.fill }}
-          />
-          {item.name}
-        </div>
-      ))}
-    </div>
-
-  </div>
-</div>
 
 
 
-        {/* Right: Bar Chart for Rating Bracket Performance */}
         <div>
           <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-4">Performance vs Rating Brackets (200-point ranges)</h3>
           <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={bracketData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-                <XAxis 
-                  dataKey="bracket" 
+                <XAxis
+                  dataKey="bracket"
                   tick={{ fill: '#9CA3AF', fontSize: 10 }}
                   stroke="#4B5563"
                 />
-                <YAxis 
+                <YAxis
                   tick={{ fill: '#9CA3AF', fontSize: 10 }}
                   stroke="#4B5563"
                 />

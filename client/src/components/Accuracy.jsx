@@ -36,7 +36,7 @@ export default function ChessAccuracyStats({ statsData }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-2 divide-x divide-gray-700">
+      <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-gray-700">
         {/* Accuracy by Phase */}
         <div className="p-4">
           <p className="text-xs text-gray-500 mb-3">By Game Phase</p>
@@ -48,7 +48,7 @@ export default function ChessAccuracyStats({ statsData }) {
                   <span className="text-sm font-medium text-gray-200">{item.accuracy}%</span>
                 </div>
                 <div className="w-full bg-gray-800 h-1.5 border border-gray-700">
-                  <div 
+                  <div
                     className="bg-green-600 h-full"
                     style={{ width: `${(item.accuracy / 100) * 100}%` }}
                   />
@@ -65,21 +65,21 @@ export default function ChessAccuracyStats({ statsData }) {
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={yearData} margin={{ top: 5, right: 10, left: -20, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-                <XAxis 
-                  dataKey="year" 
+                <XAxis
+                  dataKey="year"
                   tick={{ fill: '#9CA3AF', fontSize: 10 }}
                   stroke="#4B5563"
                 />
-                <YAxis 
+                <YAxis
                   domain={[60, 75]}
                   tick={{ fill: '#9CA3AF', fontSize: 10 }}
                   stroke="#4B5563"
                 />
                 <Tooltip content={<CustomTooltip />} />
-                <Line 
-                  type="monotone" 
-                  dataKey="accuracy" 
-                  stroke="#4e7837" 
+                <Line
+                  type="monotone"
+                  dataKey="accuracy"
+                  stroke="#4e7837"
                   strokeWidth={2}
                   dot={{ fill: '#6B7280', r: 3 }}
                 />

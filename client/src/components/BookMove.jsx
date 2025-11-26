@@ -37,12 +37,12 @@ export default function BookStatsAndBlunderPosition({ statsData }) {
 
   const board = parseFEN(statsData.blunder_positions_concat[currentBlunderIndex]);
 
-  const userTotal = statsData.left_book_user.win + statsData.left_book_user.loss + 
-                    statsData.left_book_user.draw + statsData.left_book_user.unknown;
+  const userTotal = statsData.left_book_user.win + statsData.left_book_user.loss +
+    statsData.left_book_user.draw + statsData.left_book_user.unknown;
   const userWinRate = ((statsData.left_book_user.win / userTotal) * 100).toFixed(1);
 
-  const oppTotal = statsData.left_book_opponent.win + statsData.left_book_opponent.loss + 
-                   statsData.left_book_opponent.draw + statsData.left_book_opponent.unknown;
+  const oppTotal = statsData.left_book_opponent.win + statsData.left_book_opponent.loss +
+    statsData.left_book_opponent.draw + statsData.left_book_opponent.unknown;
   const oppWinRate = ((statsData.left_book_opponent.win / oppTotal) * 100).toFixed(1);
 
   const nextBlunder = () => {
@@ -50,16 +50,13 @@ export default function BookStatsAndBlunderPosition({ statsData }) {
   };
 
   return (
-    <div className="flex gap-0 w-full">
-      {/* Left Side - Book Move Stats */}
+    <div className="flex flex-col lg:flex-row gap-0 w-full">
       <div className="bg-black border border-gray-700 flex-1">
-        {/* Header */}
         <div className="p-4 border-b border-gray-700">
           <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider">Book Move Analysis</h3>
           <p className="text-xs text-gray-600 mt-1">Avg moves per game: {statsData.avg_book_moves_per_game.toFixed(2)}</p>
         </div>
 
-        {/* User Stats */}
         <div className="p-4 border-b border-gray-700">
           <p className="text-xs text-gray-500 mb-3">When You Leave Book First</p>
           <div className="grid grid-cols-4 gap-2 mb-3">
@@ -86,7 +83,6 @@ export default function BookStatsAndBlunderPosition({ statsData }) {
           </div>
         </div>
 
-        {/* Opponent Stats */}
         <div className="p-4">
           <p className="text-xs text-gray-500 mb-3">When Opponent Leaves Book First</p>
           <div className="grid grid-cols-4 gap-2 mb-3">
@@ -114,15 +110,12 @@ export default function BookStatsAndBlunderPosition({ statsData }) {
         </div>
       </div>
 
-      {/* Right Side - Blunder Position */}
-      <div className="bg-black border border-gray-700 border-l-0 w-80">
-        {/* Header */}
+      <div className="bg-black border border-gray-700 lg:border-l-0 w-full lg:w-80">
         <div className="p-4 border-b border-gray-700">
           <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider">Blunder Position</h3>
           <p className="text-xs text-gray-600 mt-1">Position {currentBlunderIndex + 1} of {statsData.blunder_positions_concat.length}</p>
         </div>
 
-        {/* Chess Board */}
         <div className="p-4">
           <div className="border border-gray-700 inline-block">
             {board.map((row, i) => (
@@ -132,9 +125,8 @@ export default function BookStatsAndBlunderPosition({ statsData }) {
                   return (
                     <div
                       key={`${i}-${j}`}
-                      className={`w-8 h-8 flex items-center justify-center text-2xl ${
-                        isLight ? 'bg-gray-700' : 'bg-gray-900'
-                      }`}
+                      className={`w-8 h-8 flex items-center justify-center text-2xl ${isLight ? 'bg-gray-700' : 'bg-gray-900'
+                        }`}
                     >
                       {piece && (
                         <span className={piece === piece.toUpperCase() ? 'text-gray-100' : 'text-gray-400'}>
@@ -149,15 +141,14 @@ export default function BookStatsAndBlunderPosition({ statsData }) {
           </div>
         </div>
 
-        {/* Buttons */}
         <div className="p-4 border-t border-gray-700 space-y-2">
-          <button 
+          <button
             className="w-full bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-medium py-2 px-4 border border-gray-700 transition-colors"
             onClick={() => window.open(`https://lichess.org/analysis/standard/${encodeURIComponent(statsData.blunder_positions_concat[currentBlunderIndex])}`, '_blank')}
           >
             Practice Position
           </button>
-          <button 
+          <button
             className="w-full bg-gray-800 hover:bg-gray-700 text-gray-400 text-xs py-2 px-4 border border-gray-700 transition-colors"
             onClick={nextBlunder}
           >

@@ -10,13 +10,11 @@ export default function ChessOpeningStats({ statsData }) {
 
   return (
     <div className="bg-black border border-gray-700 w-full">
-      {/* Header */}
       <div className="p-4 border-b border-gray-700">
         <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider">Opening Repertoire</h3>
       </div>
 
-      <div className="grid grid-cols-2 divide-x divide-gray-700">
-        {/* Left - Opening List */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-gray-700">
         <div className="p-4">
           <p className="text-xs text-gray-500 mb-3">Top 5 Openings</p>
           <div className="space-y-2">
@@ -27,9 +25,8 @@ export default function ChessOpeningStats({ statsData }) {
                 <button
                   key={opening}
                   onClick={() => setSelectedOpening(opening)}
-                  className={`w-full text-left p-2 border border-gray-700 transition-colors ${
-                    isSelected ? 'bg-gray-800' : 'bg-black hover:bg-gray-900'
-                  }`}
+                  className={`w-full text-left p-2 border border-gray-700 transition-colors ${isSelected ? 'bg-gray-800' : 'bg-black hover:bg-gray-900'
+                    }`}
                 >
                   <p className="text-xs text-gray-300 mb-1 truncate">{opening}</p>
                   <div className="flex justify-between items-center">
@@ -42,26 +39,24 @@ export default function ChessOpeningStats({ statsData }) {
           </div>
         </div>
 
-        {/* Right - Details */}
         <div className="p-4">
           <p className="text-xs text-gray-500 mb-3">Performance Details</p>
-          
-          {/* Win/Loss/Draw Distribution */}
+
           <div className="mb-4">
             <div className="flex h-6 border border-gray-700 mb-2">
-              <div 
+              <div
                 className="bg-green-900 flex items-center justify-center text-xs font-medium text-gray-200"
                 style={{ width: `${currentStats.win_pct}%` }}
               >
                 {currentStats.win_pct > 15 && `${currentStats.win_pct.toFixed(0)}%`}
               </div>
-              <div 
+              <div
                 className="bg-red-900 flex items-center justify-center text-xs font-medium text-gray-200"
                 style={{ width: `${currentStats.loss_pct}%` }}
               >
                 {currentStats.loss_pct > 15 && `${currentStats.loss_pct.toFixed(0)}%`}
               </div>
-              <div 
+              <div
                 className="bg-gray-700 flex items-center justify-center text-xs font-medium text-gray-200"
                 style={{ width: `${currentStats.draw_pct}%` }}
               >
@@ -84,7 +79,6 @@ export default function ChessOpeningStats({ statsData }) {
             </div>
           </div>
 
-          {/* Best Follow-up */}
           <div className="border border-gray-700 p-3">
             <div className="flex justify-between items-center mb-2">
               <p className="text-xs text-gray-500">Best Follow-up</p>
