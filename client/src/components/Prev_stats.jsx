@@ -5,13 +5,13 @@ export default function ChessDetailedStats({ statsData }) {
   const winData = Object.entries(statsData.win_by_type).map(([type, count]) => ({
     name: type.charAt(0).toUpperCase() + type.slice(1),
     value: count,
-    fill: type === 'resignation' ? '#166534' : type === 'checkmate' ? '#15803d' : '#16a34a'
+    fill: type === 'resignation' ? '#166534' : type === 'checkmate' ? '#4caf50' : '#81c784'
   }));
 
   const lossData = Object.entries(statsData.loss_by_type).map(([type, count]) => ({
     name: type.charAt(0).toUpperCase() + type.slice(1),
     value: count,
-    fill: type === 'checkmate' ? '#7F1D1D' : type === 'resignation' ? '#991b1b' : '#b91c1c'
+    fill: type === 'checkmate' ? '#7F1D1D' : type === 'resignation' ? '#d32f2f' : '#ef4444'
   }));
 
   const createBrackets = () => {
@@ -54,12 +54,12 @@ export default function ChessDetailedStats({ statsData }) {
   const CustomTooltip = ({ active, payload }) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-gray-900 border border-gray-700 p-2 text-xs">
-          <p className="text-gray-300 font-medium mb-1">{payload[0].payload.bracket}</p>
-          <p className="text-green-400">Wins: {payload[0].payload.win}</p>
-          <p className="text-red-400">Losses: {payload[0].payload.loss}</p>
-          <p className="text-gray-400">Draws: {payload[0].payload.draw}</p>
-          <p className="text-gray-500 mt-1">Total: {payload[0].payload.count}</p>
+        <div className="bg-[#121110] border border-[#252525] p-2 text-xs">
+          <p className="text-white font-semibold mb-1">{payload[0].payload.bracket}</p>
+          <p className="text-[#4caf50]">Wins: {payload[0].payload.win}</p>
+          <p className="text-[#d32f2f]">Losses: {payload[0].payload.loss}</p>
+          <p className="text-[#9ca3af]">Draws: {payload[0].payload.draw}</p>
+          <p className="text-[#555555] mt-1">Total: {payload[0].payload.count}</p>
         </div>
       );
     }
@@ -67,10 +67,10 @@ export default function ChessDetailedStats({ statsData }) {
   };
 
   return (
-    <div className="bg-black border border-gray-700 w-full p-4">
+    <div className="bg-[#121110] border border-[#252525] w-full p-4">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div>
-          <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-4">
+          <h3 className="text-[0.65rem] font-medium text-[#8e8e8e] uppercase tracking-wider mb-4">
             Game Outcomes (Wins + Losses)
           </h3>
 
@@ -120,11 +120,11 @@ export default function ChessDetailedStats({ statsData }) {
 
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#111827",
-                    border: "1px solid #374151",
+                    backgroundColor: "#121110",
+                    border: "1px solid #252525",
                     borderRadius: "4px",
                   }}
-                  itemStyle={{ color: "#D1D5DB", fontSize: "12px" }}
+                  itemStyle={{ color: "#ffffff", fontSize: "12px" }}
                 />
 
               </PieChart>
@@ -133,7 +133,7 @@ export default function ChessDetailedStats({ statsData }) {
 
           <div className="mt-2 flex justify-around text-xs">
 
-            <div className="flex gap-4 text-green-400">
+            <div className="flex gap-4 text-[#4caf50]">
               {winData.map((item) => (
                 <div key={item.name} className="flex items-center gap-1">
                   <span
@@ -146,7 +146,7 @@ export default function ChessDetailedStats({ statsData }) {
             </div>
 
             {/* LOSS LEGEND */}
-            <div className="flex gap-4 text-red-400">
+            <div className="flex gap-4 text-[#d32f2f]">
               {lossData.map((item) => (
                 <div key={item.name} className="flex items-center gap-1">
                   <span
@@ -164,24 +164,24 @@ export default function ChessDetailedStats({ statsData }) {
 
 
         <div>
-          <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-4">Performance vs Rating Brackets (200-point ranges)</h3>
+          <h3 className="text-[0.65rem] font-medium text-[#8e8e8e] uppercase tracking-wider mb-4">Performance vs Rating Brackets (200-point ranges)</h3>
           <div className="h-80">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={bracketData} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#252525" />
                 <XAxis
                   dataKey="bracket"
-                  tick={{ fill: '#9CA3AF', fontSize: 10 }}
-                  stroke="#4B5563"
+                  tick={{ fill: '#9ca3af', fontSize: 10 }}
+                  stroke="#333333"
                 />
                 <YAxis
-                  tick={{ fill: '#9CA3AF', fontSize: 10 }}
-                  stroke="#4B5563"
+                  tick={{ fill: '#9ca3af', fontSize: 10 }}
+                  stroke="#333333"
                 />
                 <Tooltip content={<CustomTooltip />} />
                 <Bar dataKey="win" stackId="a" fill="#166534" />
                 <Bar dataKey="loss" stackId="a" fill="#7F1D1D" />
-                <Bar dataKey="draw" stackId="a" fill="#374151" />
+                <Bar dataKey="draw" stackId="a" fill="#505050" />
               </BarChart>
             </ResponsiveContainer>
           </div>

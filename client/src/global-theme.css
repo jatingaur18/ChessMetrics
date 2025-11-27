@@ -1,0 +1,263 @@
+/* Import Inter font from Google Fonts - must be first */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ============================================
+   PRO CHESS ANALYTICS DASHBOARD THEME
+   ============================================ */
+
+/* ============================================
+   CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+   ============================================ */
+
+:root {
+    /* Background Colors */
+    --bg-app: #000000;
+    /* Pure Black - Main app background */
+    --bg-sidebar: #080808;
+    /* Near Black - Sidebar background */
+    --bg-card: #121110;
+    /* Dark Espresso - Panel/Card background */
+    --bg-track: #202020;
+    /* Dark Grey - Progress bar track */
+    --bg-hover: #1a1918;
+    /* Slightly lighter - Hover state */
+
+    /* Border Colors */
+    --border-subtle: #252525;
+    /* Very subtle border */
+    --border-active: #333333;
+    /* Active/Selected border */
+
+    /* Text Colors */
+    --text-primary: #ffffff;
+    /* White - Primary values */
+    --text-secondary: #9ca3af;
+    /* Mid Grey - Labels */
+    --text-tertiary: #4b5563;
+    /* Dark Grey - Sub-labels */
+    --text-muted: #8e8e8e;
+    /* Muted Grey - Secondary text */
+    --text-dark: #555555;
+    /* Very dark grey - Tertiary text */
+
+    /* Status/Accent Colors */
+    --color-win: #4caf50;
+    /* Vibrant Success Green */
+    --color-loss: #d32f2f;
+    /* Muted Alert Red */
+    --color-draw: #505050;
+    /* Dark Grey - Neutral */
+    --color-best: #3b82f6;
+    /* Bright Azure Blue - Best move */
+    --color-great: #4caf50;
+    /* Green - Great move */
+    --color-good: #81c784;
+    /* Light Green - Good move */
+
+    /* Typography */
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --letter-spacing-tight: -0.02em;
+    --letter-spacing-wide: 0.05em;
+
+    /* Chart/Component Tokens */
+    --bar-height: 6px;
+    --bar-radius: 9999px;
+    /* Fully rounded caps */
+    --border-width: 1px;
+}
+
+/* ============================================
+   GLOBAL STYLES
+   ============================================ */
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* Panel/Card Backgrounds */
+.panel-bg {
+    background-color: var(--bg-card);
+}
+
+.panel-border {
+    border: var(--border-width) solid var(--border-subtle);
+}
+
+/* Typography Utilities */
+.label-uppercase {
+    text-transform: uppercase;
+    letter-spacing: var(--letter-spacing-wide);
+    font-weight: var(--font-weight-medium);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+}
+
+.value-large {
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--text-primary);
+    letter-spacing: var(--letter-spacing-tight);
+}
+
+.value-medium {
+    font-size: 1rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+}
+
+/* Progress Bar Utilities */
+.progress-track {
+    background-color: var(--bg-track);
+    height: var(--bar-height);
+    border-radius: var(--bar-radius);
+    border: var(--border-width) solid var(--border-subtle);
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: var(--bar-radius);
+}
+
+/* Status Colors */
+.status-win {
+    color: var(--color-win);
+}
+
+.status-loss {
+    color: var(--color-loss);
+}
+
+.status-draw {
+    color: var(--color-draw);
+}
+
+.bg-win {
+    background-color: var(--color-win);
+}
+
+.bg-loss {
+    background-color: var(--color-loss);
+}
+
+.bg-draw {
+    background-color: var(--color-draw);
+}
+
+/* Hover States */
+.hover-panel:hover {
+    background-color: var(--bg-hover);
+}
+
+/* ============================================
+   COMPONENT-SPECIFIC STYLES
+   ============================================ */
+
+/* Stat Cards */
+.stat-card {
+    background-color: var(--bg-card);
+    border: var(--border-width) solid var(--border-subtle);
+}
+
+.stat-card-header {
+    padding: 1rem;
+    border-bottom: var(--border-width) solid var(--border-subtle);
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--bg-track);
+    color: var(--text-secondary);
+    border: var(--border-width) solid var(--border-subtle);
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-medium);
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--border-active);
+    color: var(--text-primary);
+}
+
+/* Data Visualization */
+.chart-grid {
+    stroke: var(--border-subtle);
+}
+
+.chart-axis {
+    stroke: var(--border-active);
+}
+
+.chart-text {
+    fill: var(--text-secondary);
+    font-size: 10px;
+}
+
+/* Accuracy Bars */
+.accuracy-bar-container {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.accuracy-bar-track {
+    flex: 1;
+    background-color: var(--bg-track);
+    height: var(--bar-height);
+    border-radius: var(--bar-radius);
+    border: var(--border-width) solid var(--border-subtle);
+    overflow: hidden;
+}
+
+.accuracy-bar-fill {
+    height: 100%;
+    background-color: var(--color-good);
+    border-radius: var(--bar-radius);
+}
+
+/* Move Type Colors */
+.move-best {
+    background-color: var(--color-best);
+}
+
+.move-great {
+    background-color: var(--color-great);
+}
+
+.move-good {
+    background-color: var(--color-good);
+}
+
+.move-book {
+    background-color: #7c3aed;
+}
+
+.move-brilliancy {
+    background-color: #f59e0b;
+}
+
+.move-inaccuracy {
+    background-color: #fb923c;
+}
+
+.move-mistake {
+    background-color: #ef4444;
+}
+
+.move-blunder {
+    background-color: #991b1b;
+}
+
+.move-missed-win {
+    background-color: #ec4899;
+}

@@ -51,73 +51,73 @@ export default function BookStatsAndBlunderPosition({ statsData }) {
 
   return (
     <div className="flex flex-col lg:flex-row gap-0 w-full">
-      <div className="bg-black border border-gray-700 flex-1">
-        <div className="p-4 border-b border-gray-700">
-          <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider">Book Move Analysis</h3>
-          <p className="text-xs text-gray-600 mt-1">Avg moves per game: {statsData.avg_book_moves_per_game.toFixed(2)}</p>
+      <div className="bg-[#121110] border border-[#252525] flex-1">
+        <div className="p-4 border-b border-[#252525]">
+          <h3 className="text-[0.65rem] font-medium text-[#8e8e8e] uppercase tracking-wider">Book Move Analysis</h3>
+          <p className="text-[0.65rem] text-[#555555] mt-1 uppercase tracking-wide">Avg moves per game: {statsData.avg_book_moves_per_game.toFixed(2)}</p>
         </div>
 
-        <div className="p-4 border-b border-gray-700">
-          <p className="text-xs text-gray-500 mb-3">When You Leave Book First</p>
+        <div className="p-4 border-b border-[#252525]">
+          <p className="text-[0.65rem] text-[#8e8e8e] mb-3 uppercase tracking-wider font-medium">When You Leave Book First</p>
           <div className="grid grid-cols-4 gap-2 mb-3">
-            <div className="border border-gray-700 p-2 text-center">
-              <p className="text-xs text-gray-600 mb-1">Win</p>
-              <p className="text-sm font-medium text-green-400">{statsData.left_book_user.win}</p>
+            <div className="border border-[#252525] p-2 text-center bg-[#0a0a09]">
+              <p className="text-[0.65rem] text-[#555555] mb-1 uppercase tracking-wide">Win</p>
+              <p className="text-sm font-bold text-[#4caf50]">{statsData.left_book_user.win}</p>
             </div>
-            <div className="border border-gray-700 p-2 text-center">
-              <p className="text-xs text-gray-600 mb-1">Loss</p>
-              <p className="text-sm font-medium text-red-400">{statsData.left_book_user.loss}</p>
+            <div className="border border-[#252525] p-2 text-center bg-[#0a0a09]">
+              <p className="text-[0.65rem] text-[#555555] mb-1 uppercase tracking-wide">Loss</p>
+              <p className="text-sm font-bold text-[#d32f2f]">{statsData.left_book_user.loss}</p>
             </div>
-            <div className="border border-gray-700 p-2 text-center">
-              <p className="text-xs text-gray-600 mb-1">Draw</p>
-              <p className="text-sm font-medium text-gray-400">{statsData.left_book_user.draw}</p>
+            <div className="border border-[#252525] p-2 text-center bg-[#0a0a09]">
+              <p className="text-[0.65rem] text-[#555555] mb-1 uppercase tracking-wide">Draw</p>
+              <p className="text-sm font-bold text-[#9ca3af]">{statsData.left_book_user.draw}</p>
             </div>
-            <div className="border border-gray-700 p-2 text-center">
-              <p className="text-xs text-gray-600 mb-1">Total</p>
-              <p className="text-sm font-medium text-gray-200">{userTotal}</p>
+            <div className="border border-[#252525] p-2 text-center bg-[#0a0a09]">
+              <p className="text-[0.65rem] text-[#555555] mb-1 uppercase tracking-wide">Total</p>
+              <p className="text-sm font-bold text-white">{userTotal}</p>
             </div>
           </div>
-          <div className="flex justify-between items-center pt-2 border-t border-gray-700">
-            <span className="text-xs text-gray-500">Win Rate</span>
-            <span className="text-sm font-medium text-gray-200">{userWinRate}%</span>
+          <div className="flex justify-between items-center pt-2 border-t border-[#252525]">
+            <span className="text-[0.65rem] text-[#8e8e8e] uppercase tracking-wider font-medium">Win Rate</span>
+            <span className="text-sm font-bold text-white">{userWinRate}%</span>
           </div>
         </div>
 
         <div className="p-4">
-          <p className="text-xs text-gray-500 mb-3">When Opponent Leaves Book First</p>
+          <p className="text-[0.65rem] text-[#8e8e8e] mb-3 uppercase tracking-wider font-medium">When Opponent Leaves Book First</p>
           <div className="grid grid-cols-4 gap-2 mb-3">
-            <div className="border border-gray-700 p-2 text-center">
-              <p className="text-xs text-gray-600 mb-1">Win</p>
-              <p className="text-sm font-medium text-green-400">{statsData.left_book_opponent.win}</p>
+            <div className="border border-[#252525] p-2 text-center bg-[#0a0a09]">
+              <p className="text-[0.65rem] text-[#555555] mb-1 uppercase tracking-wide">Win</p>
+              <p className="text-sm font-bold text-[#4caf50]">{statsData.left_book_opponent.win}</p>
             </div>
-            <div className="border border-gray-700 p-2 text-center">
-              <p className="text-xs text-gray-600 mb-1">Loss</p>
-              <p className="text-sm font-medium text-red-400">{statsData.left_book_opponent.loss}</p>
+            <div className="border border-[#252525] p-2 text-center bg-[#0a0a09]">
+              <p className="text-[0.65rem] text-[#555555] mb-1 uppercase tracking-wide">Loss</p>
+              <p className="text-sm font-bold text-[#d32f2f]">{statsData.left_book_opponent.loss}</p>
             </div>
-            <div className="border border-gray-700 p-2 text-center">
-              <p className="text-xs text-gray-600 mb-1">Draw</p>
-              <p className="text-sm font-medium text-gray-400">{statsData.left_book_opponent.draw}</p>
+            <div className="border border-[#252525] p-2 text-center bg-[#0a0a09]">
+              <p className="text-[0.65rem] text-[#555555] mb-1 uppercase tracking-wide">Draw</p>
+              <p className="text-sm font-bold text-[#9ca3af]">{statsData.left_book_opponent.draw}</p>
             </div>
-            <div className="border border-gray-700 p-2 text-center">
-              <p className="text-xs text-gray-600 mb-1">Total</p>
-              <p className="text-sm font-medium text-gray-200">{oppTotal}</p>
+            <div className="border border-[#252525] p-2 text-center bg-[#0a0a09]">
+              <p className="text-[0.65rem] text-[#555555] mb-1 uppercase tracking-wide">Total</p>
+              <p className="text-sm font-bold text-white">{oppTotal}</p>
             </div>
           </div>
-          <div className="flex justify-between items-center pt-2 border-t border-gray-700">
-            <span className="text-xs text-gray-500">Win Rate</span>
-            <span className="text-sm font-medium text-gray-200">{oppWinRate}%</span>
+          <div className="flex justify-between items-center pt-2 border-t border-[#252525]">
+            <span className="text-[0.65rem] text-[#8e8e8e] uppercase tracking-wider font-medium">Win Rate</span>
+            <span className="text-sm font-bold text-white">{oppWinRate}%</span>
           </div>
         </div>
       </div>
 
-      <div className="bg-black border border-gray-700 lg:border-l-0 w-full lg:w-80">
-        <div className="p-4 border-b border-gray-700">
-          <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider">Blunder Position</h3>
-          <p className="text-xs text-gray-600 mt-1">Position {currentBlunderIndex + 1} of {statsData.blunder_positions_concat.length}</p>
+      <div className="bg-[#121110] border border-[#252525] lg:border-l-0 w-full lg:w-80">
+        <div className="p-4 border-b border-[#252525]">
+          <h3 className="text-[0.65rem] font-medium text-[#8e8e8e] uppercase tracking-wider">Blunder Position</h3>
+          <p className="text-[0.65rem] text-[#555555] mt-1 uppercase tracking-wide">Position {currentBlunderIndex + 1} of {statsData.blunder_positions_concat.length}</p>
         </div>
 
         <div className="p-4">
-          <div className="border border-gray-700 inline-block">
+          <div className="border border-[#252525] inline-block">
             {board.map((row, i) => (
               <div key={i} className="flex">
                 {row.map((piece, j) => {
@@ -125,11 +125,11 @@ export default function BookStatsAndBlunderPosition({ statsData }) {
                   return (
                     <div
                       key={`${i}-${j}`}
-                      className={`w-8 h-8 flex items-center justify-center text-2xl ${isLight ? 'bg-gray-700' : 'bg-gray-900'
+                      className={`w-8 h-8 flex items-center justify-center text-2xl ${isLight ? 'bg-[#3d3d3d]' : 'bg-[#1a1a1a]'
                         }`}
                     >
                       {piece && (
-                        <span className={piece === piece.toUpperCase() ? 'text-gray-100' : 'text-gray-400'}>
+                        <span className={piece === piece.toUpperCase() ? 'text-white' : 'text-[#9ca3af]'}>
                           {getPieceSymbol(piece)}
                         </span>
                       )}
@@ -141,15 +141,15 @@ export default function BookStatsAndBlunderPosition({ statsData }) {
           </div>
         </div>
 
-        <div className="p-4 border-t border-gray-700 space-y-2">
+        <div className="p-4 border-t border-[#252525] space-y-2">
           <button
-            className="w-full bg-gray-800 hover:bg-gray-700 text-gray-200 text-xs font-medium py-2 px-4 border border-gray-700 transition-colors"
+            className="w-full bg-[#202020] hover:bg-[#333333] text-white text-xs font-semibold py-2 px-4 border border-[#252525] transition-colors uppercase tracking-wide"
             onClick={() => window.open(`https://lichess.org/analysis/standard/${encodeURIComponent(statsData.blunder_positions_concat[currentBlunderIndex])}`, '_blank')}
           >
             Practice Position
           </button>
           <button
-            className="w-full bg-gray-800 hover:bg-gray-700 text-gray-400 text-xs py-2 px-4 border border-gray-700 transition-colors"
+            className="w-full bg-[#121110] hover:bg-[#1a1918] text-[#9ca3af] text-xs py-2 px-4 border border-[#252525] transition-colors uppercase tracking-wide"
             onClick={nextBlunder}
           >
             Next Position

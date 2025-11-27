@@ -15,8 +15,8 @@ export default function ChessAccuracyStats({ statsData }) {
   const CustomTooltip = ({ active, payload }) => {
     if (active && payload && payload.length) {
       return (
-        <div className="bg-gray-900 border border-gray-700 p-2 text-xs">
-          <p className="text-gray-300">{payload[0].value}%</p>
+        <div className="bg-[#121110] border border-[#252525] p-2 text-xs">
+          <p className="text-white font-semibold">{payload[0].value}%</p>
         </div>
       );
     }
@@ -24,32 +24,32 @@ export default function ChessAccuracyStats({ statsData }) {
   };
 
   return (
-    <div className="bg-black border border-gray-700 w-full">
+    <div className="bg-[#121110] border border-[#252525] w-full">
       {/* Header with Overall Accuracy */}
-      <div className="p-4 border-b border-gray-700">
+      <div className="p-4 border-b border-[#252525]">
         <div className="flex justify-between items-center">
-          <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider">Accuracy Analysis</h3>
+          <h3 className="text-[0.65rem] font-medium text-[#8e8e8e] uppercase tracking-wider">Accuracy Analysis</h3>
           <div className="text-right">
-            <p className="text-xs text-gray-500 mb-1">Overall Average</p>
-            <p className="text-2xl font-semibold text-white">{statsData.overall_avg_accuracy.toFixed(1)}%</p>
+            <p className="text-[0.65rem] text-[#8e8e8e] mb-1 uppercase tracking-wider font-medium">Overall Average</p>
+            <p className="text-3xl font-bold text-white">{statsData.overall_avg_accuracy.toFixed(1)}%</p>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-gray-700">
+      <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#252525]">
         {/* Accuracy by Phase */}
         <div className="p-4">
-          <p className="text-xs text-gray-500 mb-3">By Game Phase</p>
+          <p className="text-[0.65rem] text-[#8e8e8e] mb-3 uppercase tracking-wider font-medium">By Game Phase</p>
           <div className="space-y-3">
             {phaseData.map((item) => (
               <div key={item.phase}>
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-xs text-gray-400">{item.phase}</span>
-                  <span className="text-sm font-medium text-gray-200">{item.accuracy}%</span>
+                  <span className="text-xs text-[#9ca3af] font-medium">{item.phase}</span>
+                  <span className="text-sm font-bold text-white">{item.accuracy}%</span>
                 </div>
-                <div className="w-full bg-gray-800 h-1.5 border border-gray-700">
+                <div className="w-full bg-[#202020] h-1.5 rounded-full border border-[#252525]">
                   <div
-                    className="bg-green-600 h-full"
+                    className="bg-[#4caf50] h-full rounded-full"
                     style={{ width: `${(item.accuracy / 100) * 100}%` }}
                   />
                 </div>
@@ -60,28 +60,28 @@ export default function ChessAccuracyStats({ statsData }) {
 
         {/* Accuracy Trend by Year */}
         <div className="p-4">
-          <p className="text-xs text-gray-500 mb-3">Yearly Trend</p>
+          <p className="text-[0.65rem] text-[#8e8e8e] mb-3 uppercase tracking-wider font-medium">Yearly Trend</p>
           <div className="h-32">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={yearData} margin={{ top: 5, right: 10, left: -20, bottom: 5 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#252525" />
                 <XAxis
                   dataKey="year"
-                  tick={{ fill: '#9CA3AF', fontSize: 10 }}
-                  stroke="#4B5563"
+                  tick={{ fill: '#9ca3af', fontSize: 10 }}
+                  stroke="#333333"
                 />
                 <YAxis
                   domain={[60, 75]}
-                  tick={{ fill: '#9CA3AF', fontSize: 10 }}
-                  stroke="#4B5563"
+                  tick={{ fill: '#9ca3af', fontSize: 10 }}
+                  stroke="#333333"
                 />
                 <Tooltip content={<CustomTooltip />} />
                 <Line
                   type="monotone"
                   dataKey="accuracy"
-                  stroke="#4e7837"
+                  stroke="#4caf50"
                   strokeWidth={2}
-                  dot={{ fill: '#6B7280', r: 3 }}
+                  dot={{ fill: '#4caf50', r: 4, strokeWidth: 2, stroke: '#121110' }}
                 />
               </LineChart>
             </ResponsiveContainer>

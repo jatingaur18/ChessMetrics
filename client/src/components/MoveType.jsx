@@ -13,15 +13,15 @@ export default function ChessMoveTypeStats({ statsData }) {
   ];
 
   const moveTypeColors = {
-    "Best": "bg-blue-900",
-    "Great": "bg-green-900",
-    "Good": "bg-teal-900",
-    "Book move": "bg-purple-900",
-    "Brilliancy": "bg-yellow-900",
-    "Inaccuracy": "bg-orange-900",
-    "Mistake": "bg-red-900",
-    "Blunder": "bg-red-950",
-    "Missed Win": "bg-pink-900"
+    "Best": "bg-[#3b82f6]",
+    "Great": "bg-[#4caf50]",
+    "Good": "bg-[#81c784]",
+    "Book move": "bg-[#7c3aed]",
+    "Brilliancy": "bg-[#f59e0b]",
+    "Inaccuracy": "bg-[#fb923c]",
+    "Mistake": "bg-[#ef4444]",
+    "Blunder": "bg-[#991b1b]",
+    "Missed Win": "bg-[#ec4899]"
   };
 
   const totalMoves = Object.values(statsData.movetype_percentages).reduce(
@@ -35,11 +35,11 @@ export default function ChessMoveTypeStats({ statsData }) {
   }));
 
   return (
-    <div className="bg-black border border-gray-700">
+    <div className="bg-[#121110] border border-[#252525]">
       {/* Header */}
-      <div className="p-4 border-b border-gray-700">
-        <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider">Move Quality Distribution</h3>
-        <p className="text-xs text-gray-600 mt-1">Total Moves: {totalMoves.toLocaleString()}</p>
+      <div className="p-4 border-b border-[#252525]">
+        <h3 className="text-[0.65rem] font-medium text-[#8e8e8e] uppercase tracking-wider">Move Quality Distribution</h3>
+        <p className="text-[0.65rem] text-[#555555] mt-1 uppercase tracking-wide">Total Moves: {totalMoves.toLocaleString()}</p>
       </div>
 
       {/* Move Type List */}
@@ -49,19 +49,19 @@ export default function ChessMoveTypeStats({ statsData }) {
             <div key={item.type}>
               <div className="flex justify-between items-center mb-1.5">
                 <div className="flex items-center gap-2">
-                  <div className={`w-2 h-2 ${moveTypeColors[item.type]} border border-gray-700`}></div>
-                  <span className="text-xs text-gray-400">{item.type}</span>
+                  <div className={`w-2 h-2 ${moveTypeColors[item.type]} border border-[#252525]`}></div>
+                  <span className="text-xs text-[#9ca3af] font-medium">{item.type}</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <span className="text-xs text-gray-500">{item.count}</span>
-                  <span className="text-xs font-medium text-gray-200 w-12 text-right">
+                  <span className="text-xs text-[#555555]">{item.count}</span>
+                  <span className="text-xs font-bold text-white w-12 text-right">
                     {item.pct.toFixed(1)}%
                   </span>
                 </div>
               </div>
-              <div className="w-full bg-gray-800 h-1.5 border border-gray-700">
-                <div 
-                  className={`${moveTypeColors[item.type]} h-full`}
+              <div className="w-full bg-[#202020] h-1.5 rounded-full border border-[#252525]">
+                <div
+                  className={`${moveTypeColors[item.type]} h-full rounded-full`}
                   style={{ width: `${item.pct}%` }}
                 />
               </div>
@@ -71,11 +71,11 @@ export default function ChessMoveTypeStats({ statsData }) {
       </div>
 
       {/* Summary Stats */}
-      <div className="p-4 border-t border-gray-700">
+      <div className="p-4 border-t border-[#252525]">
         <div className="grid grid-cols-2 gap-3">
-          <div className="border border-gray-700 p-2">
-            <p className="text-xs text-gray-500 mb-1">Positive Moves</p>
-            <p className="text-sm font-medium text-green-400">
+          <div className="border border-[#252525] p-2 bg-[#0a0a09]">
+            <p className="text-[0.65rem] text-[#8e8e8e] mb-1 uppercase tracking-wider font-medium">Positive Moves</p>
+            <p className="text-sm font-bold text-[#4caf50]">
               {(
                 statsData.movetype_percentages["Best"].pct +
                 statsData.movetype_percentages["Great"].pct +
@@ -84,9 +84,9 @@ export default function ChessMoveTypeStats({ statsData }) {
               ).toFixed(1)}%
             </p>
           </div>
-          <div className="border border-gray-700 p-2">
-            <p className="text-xs text-gray-500 mb-1">Errors</p>
-            <p className="text-sm font-medium text-red-400">
+          <div className="border border-[#252525] p-2 bg-[#0a0a09]">
+            <p className="text-[0.65rem] text-[#8e8e8e] mb-1 uppercase tracking-wider font-medium">Errors</p>
+            <p className="text-sm font-bold text-[#d32f2f]">
               {(
                 statsData.movetype_percentages["Inaccuracy"].pct +
                 statsData.movetype_percentages["Mistake"].pct +

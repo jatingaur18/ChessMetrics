@@ -9,14 +9,14 @@ export default function ChessOpeningStats({ statsData }) {
   const currentFollowup = statsData.opening_best_followups[selectedOpening];
 
   return (
-    <div className="bg-black border border-gray-700 w-full">
-      <div className="p-4 border-b border-gray-700">
-        <h3 className="text-xs font-medium text-gray-400 uppercase tracking-wider">Opening Repertoire</h3>
+    <div className="bg-[#121110] border border-[#252525] w-full">
+      <div className="p-4 border-b border-[#252525]">
+        <h3 className="text-[0.65rem] font-medium text-[#8e8e8e] uppercase tracking-wider">Opening Repertoire</h3>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-gray-700">
+      <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#252525]">
         <div className="p-4">
-          <p className="text-xs text-gray-500 mb-3">Top 5 Openings</p>
+          <p className="text-[0.65rem] text-[#8e8e8e] mb-3 uppercase tracking-wider font-medium">Top 5 Openings</p>
           <div className="space-y-2">
             {openingsList.map((opening) => {
               const stats = statsData.opening_percentages[opening];
@@ -25,13 +25,13 @@ export default function ChessOpeningStats({ statsData }) {
                 <button
                   key={opening}
                   onClick={() => setSelectedOpening(opening)}
-                  className={`w-full text-left p-2 border border-gray-700 transition-colors ${isSelected ? 'bg-gray-800' : 'bg-black hover:bg-gray-900'
+                  className={`w-full text-left p-2 border transition-colors ${isSelected ? 'bg-[#1a1918] border-[#333333]' : 'bg-[#121110] border-[#252525] hover:bg-[#1a1918]'
                     }`}
                 >
-                  <p className="text-xs text-gray-300 mb-1 truncate">{opening}</p>
+                  <p className="text-xs text-white mb-1 truncate font-medium">{opening}</p>
                   <div className="flex justify-between items-center">
-                    <span className="text-xs text-gray-600">{stats.count} games</span>
-                    <span className="text-xs text-gray-400">{stats.win_pct.toFixed(1)}% win</span>
+                    <span className="text-[0.65rem] text-[#555555]">{stats.count} games</span>
+                    <span className="text-xs text-[#9ca3af] font-semibold">{stats.win_pct.toFixed(1)}% win</span>
                   </div>
                 </button>
               );
@@ -40,24 +40,24 @@ export default function ChessOpeningStats({ statsData }) {
         </div>
 
         <div className="p-4">
-          <p className="text-xs text-gray-500 mb-3">Performance Details</p>
+          <p className="text-[0.65rem] text-[#8e8e8e] mb-3 uppercase tracking-wider font-medium">Performance Details</p>
 
           <div className="mb-4">
-            <div className="flex h-6 border border-gray-700 mb-2">
+            <div className="flex h-6 border border-[#252525] mb-2">
               <div
-                className="bg-green-900 flex items-center justify-center text-xs font-medium text-gray-200"
+                className="bg-[#4caf50] flex items-center justify-center text-xs font-bold text-white"
                 style={{ width: `${currentStats.win_pct}%` }}
               >
                 {currentStats.win_pct > 15 && `${currentStats.win_pct.toFixed(0)}%`}
               </div>
               <div
-                className="bg-red-900 flex items-center justify-center text-xs font-medium text-gray-200"
+                className="bg-[#d32f2f] flex items-center justify-center text-xs font-bold text-white"
                 style={{ width: `${currentStats.loss_pct}%` }}
               >
                 {currentStats.loss_pct > 15 && `${currentStats.loss_pct.toFixed(0)}%`}
               </div>
               <div
-                className="bg-gray-700 flex items-center justify-center text-xs font-medium text-gray-200"
+                className="bg-[#505050] flex items-center justify-center text-xs font-bold text-white"
                 style={{ width: `${currentStats.draw_pct}%` }}
               >
                 {currentStats.draw_pct > 10 && `${currentStats.draw_pct.toFixed(0)}%`}
@@ -65,26 +65,26 @@ export default function ChessOpeningStats({ statsData }) {
             </div>
             <div className="grid grid-cols-3 gap-2 text-center text-xs">
               <div>
-                <span className="text-green-400">{currentStats.win_pct.toFixed(1)}%</span>
-                <p className="text-gray-600">Win</p>
+                <span className="text-[#4caf50] font-bold">{currentStats.win_pct.toFixed(1)}%</span>
+                <p className="text-[#555555] text-[0.65rem] uppercase tracking-wide">Win</p>
               </div>
               <div>
-                <span className="text-red-400">{currentStats.loss_pct.toFixed(1)}%</span>
-                <p className="text-gray-600">Loss</p>
+                <span className="text-[#d32f2f] font-bold">{currentStats.loss_pct.toFixed(1)}%</span>
+                <p className="text-[#555555] text-[0.65rem] uppercase tracking-wide">Loss</p>
               </div>
               <div>
-                <span className="text-gray-400">{currentStats.draw_pct.toFixed(1)}%</span>
-                <p className="text-gray-600">Draw</p>
+                <span className="text-[#9ca3af] font-bold">{currentStats.draw_pct.toFixed(1)}%</span>
+                <p className="text-[#555555] text-[0.65rem] uppercase tracking-wide">Draw</p>
               </div>
             </div>
           </div>
 
-          <div className="border border-gray-700 p-3">
+          <div className="border border-[#252525] p-3 bg-[#0a0a09]">
             <div className="flex justify-between items-center mb-2">
-              <p className="text-xs text-gray-500">Best Follow-up</p>
-              <span className="text-xs text-gray-400">{currentFollowup.avg_accuracy.toFixed(1)}% accuracy</span>
+              <p className="text-[0.65rem] text-[#8e8e8e] uppercase tracking-wider font-medium">Best Follow-up</p>
+              <span className="text-xs text-[#9ca3af] font-semibold">{currentFollowup.avg_accuracy.toFixed(1)}% accuracy</span>
             </div>
-            <p className="text-xs text-gray-300 font-mono">{currentFollowup.sequence}</p>
+            <p className="text-xs text-white font-mono">{currentFollowup.sequence}</p>
           </div>
         </div>
       </div>
