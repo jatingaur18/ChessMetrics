@@ -1,77 +1,63 @@
-import { useState, useEffect } from 'react'
-import ChessPlayerCard from './components/Card.jsx'
-import ChessStatsCard from './components/Basic_stats.jsx'
-import PrevStatsCard from './components/Prev_stats.jsx'
-import ChessAccuracyStats from './components/Accuracy.jsx'
-import ChessMoveTypeStats from './components/MoveType.jsx'
-import BookStatsAndBlunderPosition from './components/BookMove.jsx'
-import RecentGamesComponent from './components/RecentGame.jsx'
-import ChessOpeningStats from './components/Opening.jsx'
+import { lazy, Suspense, useEffect } from 'react'
+import { BrowserRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
+import { setUnauthorizedHandler } from './api/client.js'
+import AppShell from './components/layout/AppShell.jsx'
+import { Loading } from './components/ui/States.jsx'
 
-const API = import.meta.env.VITE_API_URL
-  ;
-function App() {
-  const [data, setData] = useState({})
-  const [ratingdata, setRatingData] = useState({})
-  const [gamedata, setGameData] = useState({})
+const ConnectPage = lazy(() => import('./pages/ConnectPage.jsx'))
+const OverviewPage = lazy(() => import('./pages/OverviewPage.jsx'))
+const GamesPage = lazy(() => import('./pages/GamesPage.jsx'))
+const GameViewerPage = lazy(() => import('./pages/GameViewerPage.jsx'))
+const OpeningsPage = lazy(() => import('./pages/OpeningsPage.jsx'))
+const PhasesPage = lazy(() => import('./pages/PhasesPage.jsx'))
+const EndgamesPage = lazy(() => import('./pages/EndgamesPage.jsx'))
+const TimePage = lazy(() => import('./pages/TimePage.jsx'))
+const TacticsPage = lazy(() => import('./pages/TacticsPage.jsx'))
+const PracticePage = lazy(() => import('./pages/PracticePage.jsx'))
+const PlanPage = lazy(() => import('./pages/PlanPage.jsx'))
+const MistakesPage = lazy(() => import('./pages/MistakesPage.jsx'))
+const AnalysisPage = lazy(() => import('./pages/AnalysisPage.jsx'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'))
 
+/** Route 401s from the API to /connect (except when already there). */
+function UnauthorizedRedirect() {
+  const navigate = useNavigate()
+  const location = useLocation()
+  const onConnect = location.pathname.startsWith('/connect')
   useEffect(() => {
-    fetch(`${API}user?name=jughead_iv`)
-      .then(response => response.json())
-      .then(json => {
-        setData(json);
-      })
-      .catch(error => console.error('Error fetching data:', error));
-
-  }, []);
-  useEffect(() => {
-    fetch(`${API}ratings?name=jughead_iv`)
-      .then(response => response.json())
-      .then(json => {
-        setRatingData(json);
-      })
-      .catch(error => console.error('Error fetching rating data:', error));
-  }, []);
-
-  useEffect(() => {
-    fetch(`${API}games?name=jughead_iv`)
-      .then(response => response.json())
-      .then(json => {
-        console.log(json);
-        setGameData(json);
-      })
-      .catch(error => console.error('Error fetching rating data:', error));
-  }, []);
-
-  return (
-    <>
-      <div className='w-full'>
-        <div className="bg-black flex flex-col lg:flex-row w-full">
-
-          <div className="flex flex-col w-full lg:w-[450px]">
-            {data.CardData && <ChessPlayerCard playerData={data.CardData} />}
-            {ratingdata.record && ratingdata.last && ratingdata.best && (
-              <ChessStatsCard ratingData={ratingdata} />
-            )}
-            {data.move_type && <ChessMoveTypeStats statsData={data.move_type} />}
-          </div>
-
-          <div className='w-full'>
-            {data.accuracy_data && <ChessAccuracyStats statsData={data.accuracy_data} />}
-            {data.opening_data && <ChessOpeningStats statsData={data.opening_data} />}
-            {data.prev_stat && <PrevStatsCard statsData={data.prev_stat} />}
-          </div>
-        </div>
-        <div className="bg-black flex flex-col lg:flex-row w-full">
-
-          {gamedata && <RecentGamesComponent gamesData={gamedata} />}
-          {data.book_move && (
-            <BookStatsAndBlunderPosition statsData={data.book_move} />
-          )}
-        </div>
-      </div>
-    </>
-  )
+    setUnauthorizedHandler(() => {
+      if (!onConnect) navigate('/connect', { replace: true })
+    })
+  }, [navigate, onConnect])
+  return null
 }
 
-export default App
+export default function App({ router = BrowserRouter, routerProps, connect = ConnectPage, desktop = false }) {
+  const Router = router
+  const Connect = connect
+  return (
+    <Router {...routerProps}>
+      <UnauthorizedRedirect />
+      <Suspense fallback={<Loading className="min-h-[50vh]" />}>
+        <Routes>
+          <Route path="/connect" element={<Connect />} />
+          <Route element={<AppShell desktop={desktop} />}>
+            <Route index element={<OverviewPage />} />
+            <Route path="games" element={<GamesPage />} />
+            <Route path="games/:id" element={<GameViewerPage />} />
+            <Route path="analysis" element={<AnalysisPage />} />
+            <Route path="openings" element={<OpeningsPage />} />
+            <Route path="phases" element={<PhasesPage />} />
+            <Route path="endgames" element={<EndgamesPage />} />
+            <Route path="time" element={<TimePage />} />
+            <Route path="tactics" element={<TacticsPage />} />
+            <Route path="practice" element={<PracticePage />} />
+            <Route path="plan" element={<PlanPage />} />
+            <Route path="mistakes" element={<MistakesPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </Suspense>
+    </Router>
+  )
+}

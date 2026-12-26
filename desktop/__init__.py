@@ -1,0 +1,1 @@
+"""Offline chess preparation workspace."""

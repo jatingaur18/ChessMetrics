@@ -4,4 +4,9 @@ openings/eco.bin:Zone.Identifier
 venv
 .env
 # *.txt
-__pycache__
+__pycache__.pytest_cache
+engines/
+
+# In-browser Stockfish, copied from node_modules by client/scripts/copy-engine.mjs
+client/public/engine/
+.run/

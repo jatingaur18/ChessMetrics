@@ -1,10 +1,27 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-palette="midnight">
   <head>
     <meta charset="UTF-8" />
-    <!-- <link rel="icon" type="image/svg+xml" href="/vite.svg" /> -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>client</title>
+    <title>ChessMetrics</title>
+    <script>
+      // Apply the saved colour theme + light/dark mode before first paint (no flash).
+      // Keep in sync with src/state/theme.js and src/state/palettes.js.
+      // ?palette=forest&mode=dark (mode: light | dark | auto) picks and saves a theme, so a
+      // specific theme can be linked to.
+      try {
+        var ids = ['midnight', 'forest', 'clay', 'harbor', 'moss', 'charcoal', 'slate', 'lagoon']
+        var q = new URLSearchParams(location.search)
+        if (ids.indexOf(q.get('palette')) >= 0) localStorage.setItem('cm.palette', JSON.stringify(q.get('palette')))
+        var qm = q.get('mode')
+        if (qm === 'light' || qm === 'dark') localStorage.setItem('cm.theme', JSON.stringify(qm))
+        if (qm === 'auto') localStorage.removeItem('cm.theme')
+        var p = JSON.parse(localStorage.getItem('cm.palette'))
+        var t = JSON.parse(localStorage.getItem('cm.theme'))
+        if (ids.indexOf(p) >= 0) document.documentElement.setAttribute('data-palette', p)
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t)
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

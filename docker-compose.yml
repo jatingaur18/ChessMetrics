@@ -1,0 +1,37 @@
+# Local / single-box deployment: MongoDB + API + analysis workers + sync worker.
+#   docker compose up --build
+#   docker compose up --scale worker=3   # more engine capacity
+services:
+  mongo:
+    image: mongo:7
+    volumes: [mongo-data:/data/db]
+    ports: ["27017:27017"]
+
+  api:
+    build: .
+    env_file: .env
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+    ports: ["5000:5000"]
+    depends_on: [mongo]
+
+  # Engine analysis + mining + stats. One Stockfish process per --procs.
+  worker:
+    build: .
+    env_file: .env
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+    command: ["python", "-m", "backend.workers", "--procs", "4"]
+    depends_on: [mongo]
+
+  # Chess.com sync: one process = one in-flight PubAPI request (avoids 429s).
+  sync:
+    build: .
+    env_file: .env
+    environment:
+      MONGO_URL: mongodb://mongo:27017
+    command: ["python", "-m", "backend.workers", "--sync-only"]
+    depends_on: [mongo]
+
+volumes:
+  mongo-data:

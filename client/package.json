@@ -4,17 +4,26 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "prebuild:desktop": "node scripts/copy-engine.mjs",
+    "build:desktop": "vite build --config vite.desktop.js",
+    "predev": "node scripts/copy-engine.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/copy-engine.mjs",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.17",
+    "@tanstack/react-query": "^5.104.1",
+    "chess.js": "^1.4.0",
     "lucide-react": "^0.554.0",
     "react": "^19.2.0",
+    "react-chessboard": "^5.12.1",
     "react-dom": "^19.2.0",
+    "react-router-dom": "^7.18.4",
     "recharts": "^3.4.1",
+    "stockfish": "18.0.8",
     "tailwindcss": "^4.1.17"
   },
   "devDependencies": {

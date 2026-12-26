@@ -1,5 +1,13 @@
-Flask
-flask-cors
-python-dotenv
-pymongo
-requests
+chess>=1.11
+Flask>=3.0
+flask-cors>=5.0
+python-dotenv>=1.0
+pymongo>=4.8
+requests>=2.32
+fsrs>=6.0
+zstandard>=0.23
+gunicorn>=23.0; sys_platform != "win32"
+# Document-query semantics for the SQLite career store and backend tests
+mongomock>=4.3
+# dev / tests
+pytest>=8.0

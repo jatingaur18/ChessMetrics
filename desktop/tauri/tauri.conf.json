@@ -1,0 +1,13 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ChessMetrics",
+  "version": "0.2.0",
+  "identifier": "org.chessmetrics.workbench",
+  "build": { "frontendDist": "shell" },
+  "app": { "windows": [], "security": { "capabilities": [] } },
+  "bundle": {
+    "active": true, "targets": ["nsis"], "icon": ["icons/icon.ico"],
+    "resources": { "../../.run/workbench/runtime/": "runtime/" },
+    "windows": { "webviewInstallMode": { "type": "offlineInstaller" } }
+  }
+}

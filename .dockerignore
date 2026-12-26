@@ -1,0 +1,11 @@
+venv/
+engines/
+client/
+.git/
+**/__pycache__/
+.pytest_cache/
+prompt-images/
+*.json
+*.txt
+!req.txt
+.env

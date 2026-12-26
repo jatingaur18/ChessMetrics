@@ -1,2 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
+@import "./themes.generated.css";
 @import "./global-theme.css";
+@source "./";
+
+/* Expose theme tokens as Tailwind colours: bg-card, text-fg2, border-line, ... */
+@theme inline {
+  --color-app: var(--bg-app);
+  --color-sidebar: var(--bg-sidebar);
+  --color-card: var(--bg-card);
+  --color-track: var(--bg-track);
+  --color-hover: var(--bg-hover);
+  --color-inset: var(--bg-inset);
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-active);
+  --color-fg: var(--text-primary);
+  --color-fg2: var(--text-secondary);
+  --color-fg3: var(--text-muted);
+  --color-win: var(--win);
+  --color-loss: var(--loss);
+  --color-draw: var(--draw);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-family);
+  --font-mono: var(--cm-mono);
+}
